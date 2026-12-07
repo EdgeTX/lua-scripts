@@ -99,6 +99,7 @@ body:
         - label: color
         - label: crawler
         - label: crossfire
+        - label: elrs gyro
         - label: expresslrs
         - label: fixed-wing
         - label: game

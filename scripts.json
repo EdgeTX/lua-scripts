@@ -1135,6 +1135,26 @@
     ]
   },
   {
+    "name": "AttIndV2",
+    "category": "Telemetry & Widgets",
+    "description": "Provides a graphical artificial horizon attitude indicator for color screen radios (HelloRadio V16R, Radiomaster TX16S Mk1 Mk2 & Mk3, TX15, etc.) using pitch and roll telemetry data from the ELRS PWM Gyro project.  It also displays the current gyro flight mode as well as altitude and speed from sensors like the Radiomaster ERS-GPS.",
+    "infourl": "https://github.com/qsiguy/EdgeTX-Widgets/tree/main/AttIndV2",
+    "images": [
+      "https://github.com/user-attachments/assets/345a2a8d-6b5c-4a99-85ce-299659b80955\"",
+      "https://github.com/user-attachments/assets/93aef2b6-701a-451b-935d-02c9b97d05d2\"",
+      "https://github.com/user-attachments/assets/f4275df8-9c70-42ba-9689-4852a3352f64\""
+    ],
+    "tags": [
+      "color",
+      "expresslrs",
+      "fixed-wing",
+      "gps",
+      "telemetry",
+      "widget",
+      "elrs gyro"
+    ]
+  },
+  {
     "name": "ELRS Finder (CrashOverr)",
     "category": "Radio Tools",
     "description": "An RSSI-based ELRS lost model finder (Geiger style) using ELRS/CRSF telemetry. Adapted from the original ELRS Finder with a universal UI that auto-detects colour and B/W screens, colour-graded signal bar, giant typography for visibility at a distance, and faster beeps as signal strength increases.",
