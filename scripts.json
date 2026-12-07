@@ -1140,10 +1140,10 @@
     "description": "Glass turns the color screen of your EdgeTX radio into a \"glass cockpit\" display for ArduPilot. It shows an artificial horizon with a pitch ladder and bank scale, speed and altitude tapes with a vertical-speed bar, a heading tape, battery and link status, a home arrow with distance, a flight timer, and a flight summary after landing. It is inspired by the look of a real aircraft's primary flight display.\n\nIt reads ArduPilot's \"passthrough\" telemetry carried over CRSF, plus the standard CRSF telemetry sensors, so it works with ExpressLRS and Crossfire links.",
     "infourl": "https://github.com/keithluneau/edgetx-glass-widget",
     "images": [
-      "https://raw.githubusercontent.com/keithluneau/edgetx-glass-widget/refs/heads/main/images/in-flight.png",
-      "https://raw.githubusercontent.com/keithluneau/edgetx-glass-widget/refs/heads/main/images/no-telemetry.png",
-      "https://raw.githubusercontent.com/keithluneau/edgetx-glass-widget/refs/heads/main/images/flight-summary.png",
-      "https://raw.githubusercontent.com/keithluneau/edgetx-glass-widget/refs/heads/main/images/widget-settings.png"
+      "ASSETS/glass/screenshot-1.png",
+      "ASSETS/glass/screenshot-2.png",
+      "ASSETS/glass/screenshot-3.png",
+      "ASSETS/glass/screenshot-4.png"
     ],
     "tags": [
       "ardupilot",
