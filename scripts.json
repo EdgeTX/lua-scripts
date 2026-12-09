@@ -1135,6 +1135,24 @@
     ]
   },
   {
+    "name": "EdgeTX Switcher",
+    "category": "Telemetry & Widgets",
+    "description": "A new EdgeTX Tool in 2 parts:\n1/EdgeTX Widget that let you manage and display your switch and several informations with several screens\n2/Multiplatform app to setup the widget (from any computer or smartphone)",
+    "infourl": "https://github.com/edgetx-switcher/edgetx-switcher.github.io",
+    "images": [
+      "ASSETS/edgetx-switcher/screenshot-1.png",
+      "ASSETS/edgetx-switcher/screenshot-2.png"
+    ],
+    "tags": [
+      "quad",
+      "rgb",
+      "script",
+      "telemetry",
+      "tool",
+      "widget"
+    ]
+  },
+  {
     "name": "Glass",
     "category": "Telemetry & Widgets",
     "description": "Glass turns the color screen of your EdgeTX radio into a \"glass cockpit\" display for ArduPilot. It shows an artificial horizon with a pitch ladder and bank scale, speed and altitude tapes with a vertical-speed bar, a heading tape, battery and link status, a home arrow with distance, a flight timer, and a flight summary after landing. It is inspired by the look of a real aircraft's primary flight display.\n\nIt reads ArduPilot's \"passthrough\" telemetry carried over CRSF, plus the standard CRSF telemetry sensors, so it works with ExpressLRS and Crossfire links.",
