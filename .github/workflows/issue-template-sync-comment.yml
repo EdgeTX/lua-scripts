@@ -1,0 +1,85 @@
+name: Issue Template Sync Comment
+
+# Posts a sticky comment on fork PRs whose tags/categories are out of sync
+# with scripts.schema.json and the issue form templates.
+#
+# Same-repo branches don't need this: the `sync` job in
+# validate-issue-templates.yml fixes them on push. Fork PRs can't be fixed
+# that way, and their `pull_request` run only has a read-only token, so this
+# workflow runs afterwards from the default branch with permission to comment.
+#
+# It runs no code from the PR and downloads no artifacts. It only reads the
+# step result of the finished run through the API, and the comment it posts
+# is fixed text plus a link to that run.
+
+on:
+  workflow_run:
+    workflows: ['Validate Issue Template Tags & Categories']
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  comment:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name != github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            // Must match the step name in validate-issue-templates.yml.
+            const STEP_NAME = 'Check tags/category sync';
+            const marker = '<!-- sync-issue-template-options-bot -->';
+            const run = context.payload.workflow_run;
+            const { owner, repo } = context.repo;
+
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+              owner, repo, run_id: run.id, per_page: 100,
+            });
+            const step = jobs.flatMap(j => j.steps || []).find(s => s.name === STEP_NAME);
+            if (!step || !['success', 'failure'].includes(step.conclusion)) {
+              core.info(`"${STEP_NAME}" did not run to a result (${step ? step.conclusion : 'not found'}); nothing to do.`);
+              return;
+            }
+            const outOfSync = step.conclusion === 'failure';
+
+            // workflow_run.pull_requests is empty for fork PRs, so look the
+            // PR up by its head branch and commit instead.
+            const prs = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: 'open', per_page: 100,
+              head: `${run.head_repository.owner.login}:${run.head_branch}`,
+            });
+            const pr = prs.find(p => p.head.sha === run.head_sha);
+            if (!pr) {
+              core.info(`No open PR found for ${run.head_repository.full_name}@${run.head_sha}; nothing to do.`);
+              return;
+            }
+
+            let body;
+            if (outOfSync) {
+              body = marker + '\n\n' +
+                '⚠️ This PR introduces a tag or category not yet reflected in `scripts.schema.json` / the issue form templates.\n\n' +
+                'Since this PR comes from a fork, this can\'t be fixed automatically here. To resolve it:\n' +
+                '- run `uv run tools/sync_issue_template_options.py --write` locally and commit the result to this branch, or\n' +
+                '- a maintainer can pull this branch into the repo (the automatic fix runs on push).\n\n' +
+                `The diff that would be applied is in the [job summary of the check run](${run.html_url}).`;
+            } else {
+              body = marker + '\n\n✅ Tags/categories are in sync.';
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: pr.number, per_page: 100,
+            });
+            const existing = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+            if (existing) {
+              if (existing.body !== body) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+              }
+            } else if (outOfSync) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+            }
