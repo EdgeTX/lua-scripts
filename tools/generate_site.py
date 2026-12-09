@@ -25,6 +25,9 @@ FEED_SIZE = 30
 
 DEFAULT_SITE_URL = 'https://edgetx.org/lua-scripts/'
 
+# GitHub repo behind the gallery: its issue forms are how scripts are
+# submitted and entries corrected.
+REPO_URL = 'https://github.com/EdgeTX/lua-scripts'
 
 def load_scripts(scripts_json_path: Path) -> list:
     """Load and validate scripts.json."""
@@ -236,6 +239,19 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                     class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
                 >
             </div>
+
+            <a
+                href="___REPO_URL___/issues/new?template=add-script.yml"
+                target="_blank" rel="noopener noreferrer"
+                class="flex items-center gap-1.5 p-2 sm:px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium whitespace-nowrap transition"
+                title="Add your Lua App or Widget to the gallery (opens a GitHub issue form)"
+                aria-label="Submit a script"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                </svg>
+                <span class="hidden sm:inline">Submit a script</span>
+            </a>
 
             <div class="flex items-center gap-1 bg-gray-200 dark:bg-gray-700 rounded-lg p-1" role="group" aria-label="Carousel animations">
                 <button
@@ -495,6 +511,13 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                                 ></button>
                             </template>
                         </div>
+
+                        <a
+                            :href="updateUrl(script)"
+                            target="_blank" rel="noopener noreferrer"
+                            class="self-end text-xs text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:underline"
+                            title="Report a broken link or suggest changes to this entry (opens a GitHub issue form)"
+                        >Suggest an edit</a>
                     </div>
                 </div>
             </template>
@@ -507,9 +530,27 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <p class="text-lg text-gray-600 dark:text-gray-400">No scripts match your filters.</p>
+                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                    Know one that should be here?
+                    <a href="___REPO_URL___/issues/new?template=add-script.yml" target="_blank" rel="noopener noreferrer" class="text-red-600 dark:text-red-400 hover:underline">Submit it to the gallery</a>.
+                </p>
             </div>
         </template>
     </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 dark:border-gray-700 mt-8">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 text-sm text-gray-600 dark:text-gray-400 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+            <p>Scripts are made by the community and hosted by their authors; this gallery links to them.</p>
+            <nav class="flex flex-wrap gap-x-4 gap-y-1" aria-label="Contribute">
+                <a href="___REPO_URL___/issues/new?template=add-script.yml" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">Submit a script</a>
+                <a href="___REPO_URL___/issues/new?template=update-script.yml" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">Update an entry</a>
+                <a href="___REPO_URL___/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">Feedback</a>
+                <a href="feed.xml" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">Feed</a>
+                <a href="___REPO_URL___" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">GitHub</a>
+            </nav>
+        </div>
+    </footer>
 
     <!-- Lightbox Modal -->
     <div
@@ -591,6 +632,18 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
         const CATEGORIES = ___CATEGORIES_JSON___;
         const ALL_TAGS = ___ALL_TAGS_JSON___;
         const NEW_DAYS = ___NEW_DAYS___;
+        const REPO_URL = '___REPO_URL___';
+
+        // Update form for an entry, with App Name (field id "name") and the
+        // issue title prefilled so the maintainer can match it to scripts.json.
+        function updateUrl(script) {
+            const params = new URLSearchParams({
+                template: 'update-script.yml',
+                title: `[Lua App Update] ${script.name}`,
+                name: script.name,
+            });
+            return `${REPO_URL}/issues/new?${params}`;
+        }
 
         // Days since a YYYY-MM-DD date (UTC midnight); Infinity when absent.
         function daysSince(dateStr) {
@@ -834,6 +887,7 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
     html_output = html_output.replace('___CATEGORIES_JSON___', categories_json)
     html_output = html_output.replace('___ALL_TAGS_JSON___', all_tags_json)
     html_output = html_output.replace('___NEW_DAYS___', str(NEW_DAYS))
+    html_output = html_output.replace('___REPO_URL___', REPO_URL)
 
     return html_output
 
