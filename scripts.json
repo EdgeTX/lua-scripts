@@ -1135,6 +1135,26 @@
     ]
   },
   {
+    "name": "AttIndV2",
+    "category": "Telemetry & Widgets",
+    "description": "Provides a graphical artificial horizon attitude indicator for color screen radios (HelloRadio V16R, Radiomaster TX16S Mk1 Mk2 & Mk3, TX15, etc.) using pitch and roll telemetry data from the ELRS PWM Gyro project.  It also displays the current gyro flight mode as well as altitude and speed from sensors like the Radiomaster ERS-GPS.",
+    "infourl": "https://github.com/qsiguy/EdgeTX-Widgets/tree/main/AttIndV2",
+    "images": [
+      "ASSETS/attindv2/screenshot-1.jpg",
+      "ASSETS/attindv2/screenshot-2.jpg",
+      "ASSETS/attindv2/screenshot-3.jpg"
+    ],
+    "tags": [
+      "color",
+      "expresslrs",
+      "fixed-wing",
+      "gps",
+      "gyro",
+      "telemetry",
+      "widget"
+    ]
+  },
+  {
     "name": "Miratz LR",
     "category": "Telemetry & Widgets",
     "description": "Full-screen long-range telemetry widget for colour radios, drawn in the Orbitron font: six tiles you choose from 15 values, an always-on Google Maps QR code of the drone's last position, a north-up home arrow, LQ and battery bars that turn amber and red, per-flight records and a Dashboard display with a speed gauge. Lose the link and it keeps the last position; LOCK POS holds it so a bad fix after a crash can't move it, saved per model on the SD card. Ships as three versions (800 × 480, 480 × 320, 480 × 272), each a handful of files (its pictures packed into a few sheets), so it copies to the radio quickly.",

@@ -71,6 +71,7 @@
             "game",
             "ghost",
             "gps",
+            "gyro",
             "heli",
             "inav",
             "logging",

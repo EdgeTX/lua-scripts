@@ -104,6 +104,7 @@ body:
         - label: game
         - label: ghost
         - label: gps
+        - label: gyro
         - label: heli
         - label: inav
         - label: logging
