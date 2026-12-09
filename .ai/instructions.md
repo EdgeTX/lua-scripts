@@ -16,7 +16,11 @@ gallery entries.
 
 `scripts.json` is the single source of truth — an array of entries validated against `scripts.schema.json`.
 Each entry: `name`, `category`, `description`, `infourl` (must start with `http://`/`https://`), `images`
-(local `ASSETS/<slug>/...` paths and/or external URLs), `tags` (non-empty list).
+(local `ASSETS/<slug>/...` paths and/or external URLs), `tags` (non-empty list), and optional `added` /
+`updated` dates (`YYYY-MM-DD`, UTC). `added` is stamped by `issue_to_scripts.py --mode insert`, `updated` by
+`--mode patch` when the patch changes something. They drive the gallery's "New"/"Updated" badges (within
+`NEW_DAYS` of the viewer's date, see `generate_site.py`) and the "Newest"/"Recently updated" sorts. An entry
+without `added` simply never shows as new. `tools/backfill_dates.py` fills missing dates from git history.
 
 `scripts.schema.json` also doubles as the canonical vocabulary for `category` and `tags` — its
 `items.properties.category.examples` and `items.properties.tags.items.examples` arrays are machine-generated
@@ -52,6 +56,11 @@ uv run tools/download_external_images.py --name "Some App"   # single entry
 # Parse a GitHub Issue Form body into a scripts.json entry (used by CI, rarely run manually)
 uv run tools/issue_to_scripts.py --issue-body <path> --scripts-json scripts.json --mode insert
 uv run tools/issue_to_scripts.py --issue-body <path> --scripts-json scripts.json --mode patch
+uv run tools/issue_to_scripts.py ... --date 2026-01-31   # stamp a specific added/updated date
+
+# Fill missing added/updated dates from git history (needs a full, non-shallow clone)
+uv run tools/backfill_dates.py --dry-run
+uv run tools/backfill_dates.py
 
 # Regenerate the static gallery site (Tailwind + Alpine.js, self-contained index.html)
 uv run tools/generate_site.py --scripts-json scripts.json --assets-dir ASSETS --output-dir site

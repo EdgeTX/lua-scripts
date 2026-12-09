@@ -7,6 +7,10 @@ Usage:
         --scripts-json <path>   path to scripts.json (modified in place)
         --mode insert           insert a new entry (default)
         --mode patch            update fields on an existing entry
+        --date YYYY-MM-DD       date to stamp (default: today, UTC)
+
+Insert mode sets the new entry's "added" date; patch mode sets "updated"
+when the submission actually changes the entry.
 
 Exit codes:
     0  success
@@ -15,6 +19,7 @@ Exit codes:
 """
 
 import argparse
+import datetime
 import json
 import re
 import sys
@@ -115,7 +120,7 @@ def build_tags(sections: dict[str, str]) -> list[str] | None:
 
 # ── Insert mode ────────────────────────────────────────────────────────────────
 
-def build_insert_entry(sections: dict[str, str]) -> dict:
+def build_insert_entry(sections: dict[str, str], today: str) -> dict:
     """Validate sections and return a complete scripts.json entry."""
     name = sections.get("App Name", "").strip()
     if not name:
@@ -148,6 +153,7 @@ def build_insert_entry(sections: dict[str, str]) -> dict:
         "infourl": infourl,
         "images": images,
         "tags": tags,
+        "added": today,
     }
 
 
@@ -175,9 +181,10 @@ def do_insert(scripts: list, new_entry: dict) -> list:
 
 # ── Patch mode ─────────────────────────────────────────────────────────────────
 
-def do_patch(scripts: list, sections: dict[str, str]) -> tuple[list, dict]:
+def do_patch(scripts: list, sections: dict[str, str], today: str) -> tuple[list, dict]:
     """
-    Update fields on the entry matching the submitted App Name.
+    Update fields on the entry matching the submitted App Name, and stamp
+    "updated" with today's date if anything actually changed.
     Returns (updated_list, patched_entry).
     """
     lookup = sections.get("App Name", "").strip()
@@ -223,6 +230,9 @@ def do_patch(scripts: list, sections: dict[str, str]) -> tuple[list, dict]:
     if new_tags is not None:
         entry["tags"] = new_tags
 
+    if entry != scripts[target_idx]:
+        entry["updated"] = today
+
     result = list(scripts)
     result[target_idx] = entry
     return result, entry
@@ -238,7 +248,10 @@ def main() -> None:
                         help="Path to scripts.json (modified in place)")
     parser.add_argument("--mode", choices=["insert", "patch"], default="insert",
                         help="insert: add a new entry; patch: update an existing entry")
+    parser.add_argument("--date", type=datetime.date.fromisoformat, default=None,
+                        help="Date to record as 'added'/'updated' (YYYY-MM-DD; default: today, UTC)")
     args = parser.parse_args()
+    today = (args.date or datetime.datetime.now(datetime.timezone.utc).date()).isoformat()
 
     try:
         body_text = args.issue_body.read_text(encoding="utf-8")
@@ -257,11 +270,11 @@ def main() -> None:
 
     try:
         if args.mode == "insert":
-            new_entry = build_insert_entry(sections)
+            new_entry = build_insert_entry(sections, today)
             updated = do_insert(scripts, new_entry)
             result_entry = new_entry
         else:
-            updated, result_entry = do_patch(scripts, sections)
+            updated, result_entry = do_patch(scripts, sections, today)
     except ValueError as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
