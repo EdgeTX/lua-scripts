@@ -26,8 +26,11 @@ permissions:
 jobs:
   # Read-only check. Runs for every PR, including forks (which get a
   # restricted, non-writable GITHUB_TOKEN here — that's fine, this job never
-  # writes anything).
+  # writes anything). On fork PRs, issue-template-sync-comment.yml then
+  # turns the result of the "Check tags/category sync" step into a sticky PR
+  # comment, so keep that step's name in step with it.
   check:
+    name: Issue template tags/categories in sync
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -41,6 +44,8 @@ jobs:
       # be auto-fixed by the `sync` job (it only runs on pushes to this
       # repo), so this is how their authors see what to commit. Everything
       # here runs with the read-only token; nothing is pushed or commented.
+      # Fails only on drift (or a script error), which is what the comment
+      # workflow relies on.
       - name: Check tags/category sync
         run: |
           rc=0
