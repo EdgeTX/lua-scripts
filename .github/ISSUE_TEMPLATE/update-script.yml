@@ -99,12 +99,12 @@ body:
         - label: color
         - label: crawler
         - label: crossfire
-        - label: elrs gyro
         - label: expresslrs
         - label: fixed-wing
         - label: game
         - label: ghost
         - label: gps
+        - label: gyro
         - label: heli
         - label: inav
         - label: logging
