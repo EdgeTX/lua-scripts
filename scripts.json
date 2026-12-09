@@ -1135,6 +1135,30 @@
     ]
   },
   {
+    "name": "Glass",
+    "category": "Telemetry & Widgets",
+    "description": "Glass turns the color screen of your EdgeTX radio into a \"glass cockpit\" display for ArduPilot. It shows an artificial horizon with a pitch ladder and bank scale, speed and altitude tapes with a vertical-speed bar, a heading tape, battery and link status, a home arrow with distance, a flight timer, and a flight summary after landing. It is inspired by the look of a real aircraft's primary flight display.\n\nIt reads ArduPilot's \"passthrough\" telemetry carried over CRSF, plus the standard CRSF telemetry sensors, so it works with ExpressLRS and Crossfire links.",
+    "infourl": "https://github.com/keithluneau/edgetx-glass-widget",
+    "images": [
+      "ASSETS/glass/screenshot-1.png",
+      "ASSETS/glass/screenshot-2.png",
+      "ASSETS/glass/screenshot-3.png",
+      "ASSETS/glass/screenshot-4.png"
+    ],
+    "tags": [
+      "ardupilot",
+      "battery",
+      "color",
+      "crossfire",
+      "expresslrs",
+      "fixed-wing",
+      "gps",
+      "script",
+      "telemetry",
+      "widget"
+    ]
+  },
+  {
     "name": "AttIndV2",
     "category": "Telemetry & Widgets",
     "description": "Provides a graphical artificial horizon attitude indicator for color screen radios (HelloRadio V16R, Radiomaster TX16S Mk1 Mk2 & Mk3, TX15, etc.) using pitch and roll telemetry data from the ELRS PWM Gyro project.  It also displays the current gyro flight mode as well as altitude and speed from sensors like the Radiomaster ERS-GPS.",
