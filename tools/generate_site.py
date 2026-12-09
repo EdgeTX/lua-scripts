@@ -12,6 +12,11 @@ import argparse
 import shutil
 from pathlib import Path
 
+# Entries whose "added" (or "updated") date is within this many days of the
+# viewer's current date get a "New" (or "Updated") badge. Computed in the
+# browser, so badges expire on their own even if the site isn't rebuilt.
+NEW_DAYS = 60
+
 
 def load_scripts(scripts_json_path: Path) -> list:
     """Load and validate scripts.json."""
@@ -266,9 +271,20 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
         </div>
     </div>
 
-    <!-- Results Count -->
-    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 text-sm text-gray-600 dark:text-gray-400">
+    <!-- Results Count + Sort -->
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 text-sm text-gray-600 dark:text-gray-400 flex items-center justify-between gap-4">
         <span x-text="`${filtered.length} script${filtered.length !== 1 ? 's' : ''} found`"></span>
+        <label class="flex items-center gap-2">
+            <span>Sort by</span>
+            <select
+                x-model="sort"
+                class="px-2 py-1 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+            >
+                <option value="name">Name (A&ndash;Z)</option>
+                <option value="added">Newest</option>
+                <option value="updated">Recently updated</option>
+            </select>
+        </label>
     </div>
 
     <!-- Gallery Grid -->
@@ -357,9 +373,23 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                             </template>
                         </h3>
 
-                        <span class="inline-flex w-fit px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300">
-                            <span x-text="script.category"></span>
-                        </span>
+                        <div class="flex flex-wrap items-center gap-1">
+                            <span class="inline-flex w-fit px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300">
+                                <span x-text="script.category"></span>
+                            </span>
+                            <template x-if="isNew(script)">
+                                <span
+                                    class="inline-flex w-fit px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300"
+                                    :title="`Added ${script.added}`"
+                                >New</span>
+                            </template>
+                            <template x-if="isRecentlyUpdated(script)">
+                                <span
+                                    class="inline-flex w-fit px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300"
+                                    :title="`Updated ${script.updated}`"
+                                >Updated</span>
+                            </template>
+                        </div>
 
                         <p class="text-sm text-gray-600 dark:text-gray-300 flex-1">
                             <span x-text="script.description"></span>
@@ -469,6 +499,33 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
         const SCRIPTS = ___SCRIPTS_JSON___;
         const CATEGORIES = ___CATEGORIES_JSON___;
         const ALL_TAGS = ___ALL_TAGS_JSON___;
+        const NEW_DAYS = ___NEW_DAYS___;
+
+        // Days since a YYYY-MM-DD date (UTC midnight); Infinity when absent.
+        function daysSince(dateStr) {
+            if (!dateStr) return Infinity;
+            const t = Date.parse(`${dateStr}T00:00:00Z`);
+            return Number.isNaN(t) ? Infinity : (Date.now() - t) / 86400000;
+        }
+
+        function isNew(script) {
+            return daysSince(script.added) <= NEW_DAYS;
+        }
+
+        // "Updated" only shows when "New" doesn't, so a card never has both.
+        function isRecentlyUpdated(script) {
+            return !isNew(script) && daysSince(script.updated) <= NEW_DAYS;
+        }
+
+        const byName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
+
+        // Dates are YYYY-MM-DD, so string order is date order. Undated
+        // entries ('') sort last; ties fall back to name.
+        const SORTS = {
+            name: byName,
+            added: (a, b) => (b.added || '').localeCompare(a.added || '') || byName(a, b),
+            updated: (a, b) => (b.updated || b.added || '').localeCompare(a.updated || a.added || '') || byName(a, b),
+        };
 
         document.addEventListener('alpine:init', () => {
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -494,6 +551,7 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                 search: '',
                 activeCategory: null,
                 activeTags: [],
+                sort: SORTS[localStorage.getItem('sort')] ? localStorage.getItem('sort') : 'name',
                 theme: localStorage.getItem('theme') || 'system',
                 osDark: window.matchMedia('(prefers-color-scheme: dark)').matches,
 
@@ -537,7 +595,7 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                         }
 
                         return true;
-                    }).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+                    }).sort(SORTS[this.sort] || byName);
                 },
 
                 toggleTag(tag) {
@@ -553,6 +611,14 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                     // Follow OS theme changes live while no explicit choice overrides it
                     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
                         this.osDark = e.matches;
+                    });
+
+                    this.$watch('sort', (value) => {
+                        if (value === 'name') {
+                            localStorage.removeItem('sort');
+                        } else {
+                            localStorage.setItem('sort', value);
+                        }
                     });
 
                     // Listen for filter-tag events from tag chips
@@ -666,6 +732,7 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
     html_output = html_template.replace('___SCRIPTS_JSON___', scripts_json)
     html_output = html_output.replace('___CATEGORIES_JSON___', categories_json)
     html_output = html_output.replace('___ALL_TAGS_JSON___', all_tags_json)
+    html_output = html_output.replace('___NEW_DAYS___', str(NEW_DAYS))
 
     return html_output
 

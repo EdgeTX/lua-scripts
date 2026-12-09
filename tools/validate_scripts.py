@@ -6,12 +6,26 @@ Exit 0 = valid or warnings only, Exit 1 = errors found.
 """
 
 import argparse
+import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
 REQUIRED_FIELDS = ["name", "category", "description", "infourl", "tags"]
 STRING_FIELDS = ["name", "category", "description", "infourl"]
+DATE_FIELDS = ["added", "updated"]
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def parse_date(value) -> datetime.date | None:
+    """Return the date for a strict YYYY-MM-DD string, else None."""
+    if not isinstance(value, str) or not DATE_RE.match(value):
+        return None
+    try:
+        return datetime.date.fromisoformat(value)
+    except ValueError:
+        return None
 
 
 def load_and_parse(path: Path) -> list:
@@ -70,6 +84,28 @@ def validate(data: list) -> tuple[list[str], list[str]]:
             not isinstance(entry["tags"], list) or len(entry["tags"]) == 0
         ):
             errors.append(f"{prefix}: 'tags' must be a non-empty list")
+
+        dates: dict[str, datetime.date] = {}
+        for field in DATE_FIELDS:
+            if field not in entry:
+                continue
+            parsed = parse_date(entry[field])
+            if parsed is None:
+                errors.append(
+                    f"{prefix}: '{field}' must be a valid date in YYYY-MM-DD format"
+                    f" (got {entry[field]!r})"
+                )
+                continue
+            dates[field] = parsed
+            # One day of slack so a UTC date written just after midnight
+            # doesn't fail validation on a machine still on the previous day.
+            if parsed > datetime.date.today() + datetime.timedelta(days=1):
+                errors.append(f"{prefix}: '{field}' is in the future ({entry[field]})")
+        if "added" in dates and "updated" in dates and dates["updated"] < dates["added"]:
+            errors.append(
+                f"{prefix}: 'updated' ({entry['updated']}) is earlier than"
+                f" 'added' ({entry['added']})"
+            )
 
         name = entry.get("name")
         if isinstance(name, str) and name.strip():

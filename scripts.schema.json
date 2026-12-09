@@ -88,6 +88,18 @@
             "widget"
           ]
         }
+      },
+      "added": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Date the entry was added to the gallery (YYYY-MM-DD, UTC). Set automatically by tools/issue_to_scripts.py in insert mode. Drives the gallery's 'New' badge and 'Newest' sort; entries without it are never shown as new."
+      },
+      "updated": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Date the entry was last changed through an update submission (YYYY-MM-DD, UTC). Set automatically by tools/issue_to_scripts.py in patch mode. Drives the gallery's 'Updated' badge and 'Recently updated' sort."
       }
     },
     "additionalProperties": true
