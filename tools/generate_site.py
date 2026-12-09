@@ -7,15 +7,23 @@ and generates a self-contained index.html with Tailwind + Alpine.js.
 """
 
 import json
+import re
 import sys
 import argparse
 import shutil
+import xml.etree.ElementTree as ET
+from html import escape
 from pathlib import Path
 
 # Entries whose "added" (or "updated") date is within this many days of the
 # viewer's current date get a "New" (or "Updated") badge. Computed in the
 # browser, so badges expire on their own even if the site isn't rebuilt.
 NEW_DAYS = 60
+
+# How many of the most recently added entries go into feed.xml.
+FEED_SIZE = 30
+
+DEFAULT_SITE_URL = 'https://edgetx.org/lua-scripts/'
 
 
 def load_scripts(scripts_json_path: Path) -> list:
@@ -118,6 +126,70 @@ def get_all_tags(scripts: list) -> list:
     return sorted(tags)
 
 
+def _slug(name: str) -> str:
+    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') or 'entry'
+
+
+def generate_feed(scripts: list, site_url: str) -> bytes:
+    """
+    Build an Atom feed of the most recently added entries (those with an
+    "added" date). Image paths must already be processed (see
+    process_images), so local ones are made absolute against site_url.
+    """
+    site_url = site_url.rstrip('/') + '/'
+    dated = sorted(
+        (s for s in scripts if s.get('added')),
+        key=lambda s: (s['added'], s['name'].lower()),
+        reverse=True,
+    )[:FEED_SIZE]
+
+    ns = 'http://www.w3.org/2005/Atom'
+    ET.register_namespace('', ns)
+
+    def sub(parent, tag, text=None, **attrs):
+        el = ET.SubElement(parent, f'{{{ns}}}{tag}', attrs)
+        if text is not None:
+            el.text = text
+        return el
+
+    feed = ET.Element(f'{{{ns}}}feed')
+    sub(feed, 'title', 'EdgeTX Lua Scripts - New Apps & Widgets')
+    sub(feed, 'subtitle', 'Lua Apps and Widgets recently added to the EdgeTX Lua Scripts Gallery.')
+    sub(feed, 'id', site_url)
+    sub(feed, 'link', href=site_url)
+    sub(feed, 'link', rel='self', type='application/atom+xml', href=site_url + 'feed.xml')
+    sub(feed, 'updated', f"{dated[0]['added']}T00:00:00Z" if dated else '1970-01-01T00:00:00Z')
+    author = sub(feed, 'author')
+    sub(author, 'name', 'EdgeTX')
+
+    for script in dated:
+        entry = sub(feed, 'entry')
+        sub(entry, 'title', script['name'])
+        # Stable per entry: tag URI keyed on the date it was added and its name.
+        sub(entry, 'id', f"tag:edgetx.org,{script['added']}:lua-scripts/{_slug(script['name'])}")
+        sub(entry, 'link', href=script.get('infourl') or site_url)
+        stamp = f"{script['added']}T00:00:00Z"
+        sub(entry, 'published', stamp)
+        sub(entry, 'updated', stamp)
+        sub(entry, 'category', term=script.get('category', ''))
+        for tag in script.get('tags') or []:
+            sub(entry, 'category', term=tag)
+        sub(entry, 'summary', script.get('description', ''))
+
+        parts = [f"<p>{escape(script.get('description', ''))}</p>"]
+        images = script.get('images') or []
+        if images:
+            src = images[0] if images[0].startswith(('http://', 'https://')) else site_url + images[0]
+            parts.append(f'<p><img src="{escape(src)}" alt="{escape(script["name"])} screenshot"></p>')
+        if script.get('infourl'):
+            parts.append(f'<p><a href="{escape(script["infourl"])}">Project page</a> &middot; '
+                         f'<a href="{escape(site_url)}?new">Gallery</a></p>')
+        sub(entry, 'content', ''.join(parts), type='html')
+
+    ET.indent(feed)
+    return ET.tostring(feed, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
 def generate_html(scripts: list, categories: list, all_tags: list) -> str:
     """Generate the complete HTML file."""
 
@@ -136,6 +208,7 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EdgeTX Lua Scripts Gallery</title>
+    <link rel="alternate" type="application/atom+xml" title="EdgeTX Lua Scripts - New Apps &amp; Widgets" href="feed.xml">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>tailwind.config = { darkMode: 'class' }</script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
@@ -259,6 +332,16 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
 
             <!-- Tag Chips (wrapping) -->
             <div class="flex flex-wrap gap-2">
+                <template x-if="newCount > 0">
+                    <button
+                        @click="newOnly = !newOnly"
+                        :class="newOnly ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 border-green-600' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-green-600'"
+                        class="px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer"
+                        :aria-pressed="newOnly"
+                        :title="`Only show scripts added in the last ${NEW_DAYS} days`"
+                        x-text="`New (${newCount})`"
+                    ></button>
+                </template>
                 <template x-for="tag in allTags" :key="tag">
                     <button
                         @click="toggleTag(tag)"
@@ -274,6 +357,13 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
     <!-- Results Count + Sort -->
     <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 text-sm text-gray-600 dark:text-gray-400 flex items-center justify-between gap-4">
         <span x-text="`${filtered.length} script${filtered.length !== 1 ? 's' : ''} found`"></span>
+        <div class="flex items-center gap-4">
+        <a href="feed.xml" class="flex items-center gap-1 hover:text-red-600 dark:hover:text-red-400" title="Atom feed of newly added scripts">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12.75 19.5v-.75a7.5 7.5 0 0 0-7.5-7.5H4.5m0-6.75h.75c7.87 0 14.25 6.38 14.25 14.25v.75M6 18.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>
+            </svg>
+            <span>Feed</span>
+        </a>
         <label class="flex items-center gap-2">
             <span>Sort by</span>
             <select
@@ -285,6 +375,7 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                 <option value="updated">Recently updated</option>
             </select>
         </label>
+        </div>
     </div>
 
     <!-- Gallery Grid -->
@@ -551,7 +642,9 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                 search: '',
                 activeCategory: null,
                 activeTags: [],
-                sort: SORTS[localStorage.getItem('sort')] ? localStorage.getItem('sort') : 'name',
+                // ?new in the URL (e.g. linked from the feed) opens the New filter
+                newOnly: new URLSearchParams(window.location.search).has('new'),
+                sort:SORTS[localStorage.getItem('sort')] ? localStorage.getItem('sort') : 'name',
                 theme: localStorage.getItem('theme') || 'system',
                 osDark: window.matchMedia('(prefers-color-scheme: dark)').matches,
 
@@ -568,8 +661,16 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                     }
                 },
 
+                get newCount() {
+                    return this.scripts.filter(isNew).length;
+                },
+
                 get filtered() {
                     return this.scripts.filter(script => {
+                        if (this.newOnly && !isNew(script)) {
+                            return false;
+                        }
+
                         // Filter by category
                         if (this.activeCategory !== null && script.category !== this.activeCategory) {
                             return false;
@@ -759,6 +860,11 @@ def main():
         default=Path('site'),
         help='Output directory for generated site (default: site)'
     )
+    parser.add_argument(
+        '--site-url',
+        default=DEFAULT_SITE_URL,
+        help=f'Public URL the site is served from, for absolute links in feed.xml (default: {DEFAULT_SITE_URL})'
+    )
 
     args = parser.parse_args()
 
@@ -787,6 +893,9 @@ def main():
     index_path = output_dir / 'index.html'
     with open(index_path, 'w', encoding='utf-8') as f:
         f.write(html_content)
+
+    # Write feed.xml
+    (output_dir / 'feed.xml').write_bytes(generate_feed(scripts, args.site_url))
 
     print(f"Site generated in {output_dir}/")
 
