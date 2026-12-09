@@ -1137,7 +1137,7 @@
   {
     "name": "EdgeTX Switcher",
     "category": "Telemetry & Widgets",
-    "description": "Hello, This is a new EdgeTX Tool in 2 parts:\n1/EdgeTX Widget that let you manage and display your switch and several informations with several screens\n2/Multiplatform app to setup the widget (from any computer or smartphone)",
+    "description": "A new EdgeTX Tool in 2 parts:\n1/EdgeTX Widget that let you manage and display your switch and several informations with several screens\n2/Multiplatform app to setup the widget (from any computer or smartphone)",
     "infourl": "https://github.com/edgetx-switcher/edgetx-switcher.github.io",
     "images": [
       "ASSETS/edgetx-switcher/screenshot-1.png",
