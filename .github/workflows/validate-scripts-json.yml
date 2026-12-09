@@ -6,11 +6,17 @@ on:
     paths:
       - 'scripts.json'
       - 'tools/validate_scripts.py'
+      - 'tools/issue_to_scripts.py'
+      - 'tools/check_submission.py'
+      - 'tools/test_check_submission.py'
       - '.github/workflows/validate-scripts-json.yml'
   pull_request:
     paths:
       - 'scripts.json'
       - 'tools/validate_scripts.py'
+      - 'tools/issue_to_scripts.py'
+      - 'tools/check_submission.py'
+      - 'tools/test_check_submission.py'
       - '.github/workflows/validate-scripts-json.yml'
 
 jobs:
@@ -23,3 +29,5 @@ jobs:
           enable-cache: false
       - name: Validate scripts.json
         run: uv run tools/validate_scripts.py --scripts-json scripts.json
+      - name: Test submission parsing and checks
+        run: uv run tools/test_check_submission.py

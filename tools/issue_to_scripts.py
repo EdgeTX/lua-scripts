@@ -65,16 +65,18 @@ def extract_checkboxes(text: str) -> list[str]:
     return checked
 
 
-IMAGE_URL_RE = re.compile(r"https?://[^\s)\]]+")
+IMAGE_URL_RE = re.compile(r"""https?://[^\s)\]"'<>]+""")
 
 
 def extract_image_urls(text: str) -> list[str]:
     """
     Return http(s) URLs referenced anywhere in the textarea, in order.
-    Handles both bare URLs (one per line) and Markdown image syntax, e.g.
-    ![image](https://github.com/user-attachments/assets/<uuid>) — GitHub
-    inserts the latter automatically when a contributor drags/pastes an
-    image directly into the field rather than typing a URL.
+    Handles bare URLs (one per line), Markdown image syntax, e.g.
+    ![image](https://github.com/user-attachments/assets/<uuid>), and HTML
+    <img src="..."> tags — GitHub inserts one of the latter two when a
+    contributor drags/pastes an image directly into the field rather than
+    typing a URL. Quotes and angle brackets end a URL so the src="..."
+    quoting isn't captured.
     """
     if _is_empty(text):
         return []

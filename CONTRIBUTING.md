@@ -18,16 +18,20 @@ form and GitHub will host them for you.
 
 ## What happens after you submit
 
-1. A maintainer reviews the issue and applies the `add-to-gallery` (new entry) or `update-in-gallery`
+1. Within a minute or so, [`submission-check.yml`](.github/workflows/submission-check.yml) comments on the
+   issue with an automated check: anything that needs fixing (a missing field, a bad URL, a name that's
+   already taken or not found), suggestions, and a preview of the gallery entry. Edit the issue to fix any
+   problems; the check reruns on every edit and updates the same comment.
+2. A maintainer reviews the issue and applies the `add-to-gallery` (new entry) or `update-in-gallery`
    (existing entry) label.
-2. That label triggers [`script-submission.yml`](.github/workflows/script-submission.yml), which parses the
+3. That label triggers [`script-submission.yml`](.github/workflows/script-submission.yml), which parses the
    issue, updates `scripts.json`, validates it, and opens a **draft PR** back to the issue.
-3. If the submission included external image URLs, a maintainer applies the `localize-images` label to the
+4. If the submission included external image URLs, a maintainer applies the `localize-images` label to the
    draft PR. This triggers [`localize-images.yml`](.github/workflows/localize-images.yml), which downloads
    those images into `ASSETS/<slug>/`, rewrites `scripts.json` to point at the local copies, and pushes the
    result back to the PR branch as a commit.
-4. Once the diff looks correct, a maintainer removes draft status and merges.
-5. Merging to `main` regenerates the gallery site via [`gh-pages.yml`](.github/workflows/gh-pages.yml).
+5. Once the diff looks correct, a maintainer removes draft status and merges.
+6. Merging to `main` regenerates the gallery site via [`gh-pages.yml`](.github/workflows/gh-pages.yml).
 
 ## CI checks
 

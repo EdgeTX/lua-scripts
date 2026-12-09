@@ -1,0 +1,86 @@
+name: Submission Check
+
+# Dry-runs an "Add" or "Update" gallery submission issue as soon as it is
+# opened or edited, and keeps one sticky comment on the issue up to date with
+# the result: problems the submitter needs to fix, suggestions, and a preview
+# of the scripts.json entry. Nothing is written to the repo; the real change
+# still only happens when a maintainer applies `add-to-gallery` /
+# `update-in-gallery` (see script-submission.yml).
+#
+# The issue body is untrusted input: it only ever reaches the checker as a
+# file written from an environment variable, never interpolated into a
+# script. `issues` events run this workflow from the default branch, so the
+# checker code itself is always the repo's own.
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: submission-check-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: >-
+      github.event.issue.state == 'open' &&
+      (startsWith(github.event.issue.title, '[Lua App Submission]') ||
+       startsWith(github.event.issue.title, '[Lua App Update]') ||
+       contains(github.event.issue.body, '### App Name'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          enable-cache: false
+
+      - name: Check submission
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > "$RUNNER_TEMP/issue_body.md"
+          uv run tools/check_submission.py \
+            --issue-body "$RUNNER_TEMP/issue_body.md" \
+            --issue-title "$ISSUE_TITLE" \
+            --scripts-json scripts.json \
+            --schema scripts.schema.json \
+            --output "$RUNNER_TEMP/report.md"
+
+      - name: Post or update the check comment
+        uses: actions/github-script@v9
+        env:
+          REPORT: ${{ runner.temp }}/report.md
+        with:
+          script: |
+            const fs = require('fs');
+            // Must match MARKER in tools/check_submission.py.
+            const marker = '<!-- submission-check-bot -->';
+            if (!fs.existsSync(process.env.REPORT)) {
+              core.info('Not a gallery submission; nothing to post.');
+              return;
+            }
+            const body = fs.readFileSync(process.env.REPORT, 'utf8');
+            await core.summary.addRaw(body).write();
+
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100,
+            });
+            const existing = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+            if (!existing) {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            } else if (existing.body.trim() !== body.trim()) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              core.info('Check comment is already up to date.');
+            }
