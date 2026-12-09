@@ -1140,8 +1140,8 @@
     "description": "Hello, This is a new EdgeTX Tool in 2 parts:\n1/EdgeTX Widget that let you manage and display your switch and several informations with several screens\n2/Multiplatform app to setup the widget (from any computer or smartphone)",
     "infourl": "https://github.com/edgetx-switcher/edgetx-switcher.github.io",
     "images": [
-      "https://raw.githubusercontent.com/edgetx-switcher/edgetx-switcher.github.io/main/social/post_FB_ecran_radio_20261208.png",
-      "https://raw.githubusercontent.com/edgetx-switcher/edgetx-switcher.github.io/main/social/post_FB_editeur_20261208.png"
+      "ASSETS/edgetx-switcher/screenshot-1.png",
+      "ASSETS/edgetx-switcher/screenshot-2.png"
     ],
     "tags": [
       "quad",
