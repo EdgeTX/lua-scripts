@@ -546,6 +546,7 @@ def generate_html(scripts: list, categories: list, all_tags: list) -> str:
                 <a href="___REPO_URL___/issues/new?template=add-script.yml" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">Submit a script</a>
                 <a href="___REPO_URL___/issues/new?template=update-script.yml" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">Update an entry</a>
                 <a href="___REPO_URL___/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">Feedback</a>
+                <a href="feed.xml" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">Feed</a>
                 <a href="___REPO_URL___" target="_blank" rel="noopener noreferrer" class="hover:text-red-600 dark:hover:text-red-400 hover:underline">GitHub</a>
             </nav>
         </div>
