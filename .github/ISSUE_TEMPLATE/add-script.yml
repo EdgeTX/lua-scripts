@@ -6,8 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for submitting a Lua app or widget! A maintainer will review your submission and
-        add the `add-to-gallery` label to trigger the automated PR.
+        Thanks for submitting a Lua app or widget! An automated check comments within a minute or so
+        if anything needs fixing; edit the issue and it reruns. A maintainer will then review your
+        submission and add the `add-to-gallery` label to trigger the automated PR.
 
         > **Images:** Only external URLs (raw GitHub, Imgur, etc.) are supported here.
         > Local `ASSETS/` screenshots can be added by a maintainer after review.

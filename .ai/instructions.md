@@ -58,6 +58,10 @@ uv run tools/issue_to_scripts.py --issue-body <path> --scripts-json scripts.json
 uv run tools/issue_to_scripts.py --issue-body <path> --scripts-json scripts.json --mode patch
 uv run tools/issue_to_scripts.py ... --date 2026-01-31   # stamp a specific added/updated date
 
+# Dry-run a submission issue and render the sticky check comment (used by CI on issue open/edit)
+uv run tools/check_submission.py --issue-body <path> --issue-title "[Lua App Submission] X" --output report.md
+uv run tools/test_check_submission.py   # its tests (also cover issue_to_scripts image URL parsing)
+
 # Fill missing added/updated dates from git history (needs a full, non-shallow clone)
 uv run tools/backfill_dates.py --dry-run
 uv run tools/backfill_dates.py
@@ -81,6 +85,14 @@ contributor's issue to a live gallery entry:
    drag/paste which GitHub auto-hosts), and Tags (checkboxes + free-text "Additional Tags"). The Category
    dropdown and Tags checkboxes each live inside `# --- BEGIN/END AUTO-GENERATED ... ---` marker comments —
    don't hand-edit the values inside those blocks, they're regenerated (see step 5).
+
+   On every issue open/edit/reopen, `.github/workflows/submission-check.yml` runs `tools/check_submission.py`,
+   a dry run of step 2 against a copy of `scripts.json`, and keeps one sticky comment
+   (`<!-- submission-check-bot -->`) on the issue with problems, suggestions and an entry preview. It writes
+   nothing to the repo. Submissions are recognised by the templates' title prefixes (`[Lua App Submission]`
+   / `[Lua App Update]`, which also pick insert vs patch) or an `### App Name` heading; the templates'
+   `labels:` aren't relied on. When changing parsing in `issue_to_scripts.py`, keep
+   `check_submission.py`'s `insert_problems()` (which lists every problem at once) consistent with it.
 
 2. **Maintainer applies a label** (`add-to-gallery` or `update-in-gallery`) to the issue. This triggers
    `.github/workflows/script-submission.yml`, which:
