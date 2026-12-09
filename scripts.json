@@ -1135,6 +1135,24 @@
     ]
   },
   {
+    "name": "EdgeTX Switcher",
+    "category": "Telemetry & Widgets",
+    "description": "Hello, This is a new EdgeTX Tool in 2 parts:\n1/EdgeTX Widget that let you manage and display your switch and several informations with several screens\n2/Multiplatform app to setup the widget (from any computer or smartphone)",
+    "infourl": "https://github.com/edgetx-switcher/edgetx-switcher.github.io",
+    "images": [
+      "https://raw.githubusercontent.com/edgetx-switcher/edgetx-switcher.github.io/main/social/post_FB_ecran_radio_20261208.png",
+      "https://raw.githubusercontent.com/edgetx-switcher/edgetx-switcher.github.io/main/social/post_FB_editeur_20261208.png"
+    ],
+    "tags": [
+      "quad",
+      "rgb",
+      "script",
+      "telemetry",
+      "tool",
+      "widget"
+    ]
+  },
+  {
     "name": "ELRS Finder (CrashOverr)",
     "category": "Radio Tools",
     "description": "An RSSI-based ELRS lost model finder (Geiger style) using ELRS/CRSF telemetry. Adapted from the original ELRS Finder with a universal UI that auto-detects colour and B/W screens, colour-graded signal bar, giant typography for visibility at a distance, and faster beeps as signal strength increases.",
