@@ -98,17 +98,48 @@ def insert_problems(sections: dict[str, str], scripts: list) -> list[str]:
     return problems
 
 
-def not_found_message(name: str, scripts: list) -> str:
-    """Update for a name that isn't in the gallery: suggest close matches."""
+# Words too common in gallery names to say anything about which entry is meant.
+GENERIC_WORDS = {"lua", "app", "apps", "widget", "widgets", "script", "scripts", "tool", "tools",
+                 "the", "and", "for", "with", "edgetx"}
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 3 and w not in GENERIC_WORDS}
+
+
+def suggest_names(name: str, scripts: list, limit: int = 3) -> list[str]:
+    """Gallery names the submitter may have meant, best guesses first."""
     names = [e.get("name", "") for e in scripts]
     by_lower = {n.lower(): n for n in names}
-    close = difflib.get_close_matches(name.lower(), list(by_lower), n=3, cutoff=0.5)
-    # Also catch a partial name, e.g. "Lipo" for "Lipo Nanny".
-    close += [n.lower() for n in names if name.lower() in n.lower() and n.lower() not in close][:3 - len(close)]
+    query = name.lower()
+    # Fuzzy-match with generic words removed, so "my cool widget" doesn't
+    # look like every "... Widget" in the gallery.
+    def core(text: str) -> str:
+        return " ".join(w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in GENERIC_WORDS)
+    by_core = {core(n): n for n in by_lower if core(n)}
+    close = [by_core[c] for c in difflib.get_close_matches(core(name), list(by_core), n=limit, cutoff=0.6)]
+    if query in by_lower and query not in close:
+        close.insert(0, query)
+    # A partial name, e.g. "Lipo" for "Lipo Nanny".
+    close += [n for n in by_lower if query in n and n not in close]
+    # A shared distinctive word, e.g. "dsm fwdprg" for "Spektrum DSM Tools".
+    wanted = _words(name)
+    if wanted:
+        shared = sorted(
+            ((len(wanted & _words(n)), n) for n in by_lower if n not in close),
+            key=lambda pair: -pair[0],
+        )
+        close += [n for count, n in shared if count]
+    return [by_lower[n] for n in close[:limit]]
+
+
+def not_found_message(name: str, scripts: list) -> str:
+    """Update for a name that isn't in the gallery: suggest close matches."""
+    close = suggest_names(name, scripts)
     msg = (f"There's no gallery entry named **{name}**. **App Name** must match the existing entry's name "
            "(case doesn't matter).")
     if close:
-        msg += " Did you mean " + " or ".join(f"**{by_lower[c]}**" for c in close) + "?"
+        msg += " Did you mean " + " or ".join(f"**{c}**" for c in close) + "?"
     else:
         msg += " If it isn't in the gallery yet, use the add form instead."
     return msg

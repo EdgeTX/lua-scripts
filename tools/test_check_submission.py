@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from check_submission import MARKER, check, render  # noqa: E402
+from check_submission import MARKER, check, render, suggest_names  # noqa: E402
 from issue_to_scripts import extract_image_urls  # noqa: E402
 
 SCRIPTS = [
@@ -134,6 +134,18 @@ class TestCheck(unittest.TestCase):
         for typo in ("Existing Widgit", "existing"):
             r = run("[Lua App Update] x", f"### App Name\n\n{typo}\n\n### Description\n\nNew.\n")
             self.assertIn("Did you mean **Existing Widget**?", r["errors"][0])
+
+    def test_suggest_names_by_shared_word(self):
+        # Issue #103: an update for "dsm fwdprg" meant "Spektrum DSM Tools".
+        # Only names count, so an entry merely describing DSM isn't suggested,
+        # and generic words like "tools" don't match everything.
+        scripts = [
+            {"name": "Spektrum DSM Tools", "description": "DSM Forward Programming."},
+            {"name": "Multi Protocol Module Tools", "description": "Includes DSM forward programming."},
+            {"name": "Log Viewer Tools", "description": "Logs."},
+        ]
+        self.assertEqual(suggest_names("dsm fwdprg", scripts), ["Spektrum DSM Tools"])
+        self.assertEqual(suggest_names("fancy tools", scripts), [])
 
     def test_mode_guessed_without_title_prefix(self):
         r = run("my widget", body(**GOOD))
