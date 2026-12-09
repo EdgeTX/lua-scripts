@@ -13,7 +13,8 @@
       "script",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2022-10-02"
   },
   {
     "name": "ExpressLRS Telemetry Widget (Betaflight & iNav)",
@@ -29,7 +30,8 @@
       "inav",
       "widget",
       "color"
-    ]
+    ],
+    "added": "2022-09-05"
   },
   {
     "name": "ExpressLRS RF Telemetry Widget (for fixed wing/heli)",
@@ -45,7 +47,8 @@
       "color",
       "fixed-wing",
       "heli"
-    ]
+    ],
+    "added": "2023-09-25"
   },
   {
     "name": "ELRS Finder",
@@ -58,7 +61,8 @@
       "script",
       "black-and-white",
       "quad"
-    ]
+    ],
+    "added": "2025-08-28"
   },
   {
     "name": "ExpressLRS Signal/Battery Widgets for ColorLCD",
@@ -72,7 +76,8 @@
       "expresslrs",
       "widget",
       "color"
-    ]
+    ],
+    "added": "2025-10-14"
   },
   {
     "name": "Yaapu Telemetry Widget",
@@ -93,7 +98,8 @@
       "fixed-wing",
       "heli",
       "quad"
-    ]
+    ],
+    "added": "2021-09-23"
   },
   {
     "name": "Yaapu Horus Mapping Widget",
@@ -113,7 +119,8 @@
       "fixed-wing",
       "heli",
       "quad"
-    ]
+    ],
+    "added": "2021-09-25"
   },
   {
     "name": "GPS Widget",
@@ -128,7 +135,8 @@
       "widget",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2021-09-25"
   },
   {
     "name": "GPS Plus Code, Home Arrow and AvgBatt Widgets",
@@ -144,7 +152,8 @@
       "widget",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2022-03-24"
   },
   {
     "name": "GPS QR Code Generator",
@@ -159,7 +168,8 @@
       "script",
       "black-and-white",
       "gps"
-    ]
+    ],
+    "added": "2024-05-28"
   },
   {
     "name": "GPS Logger (BW only)",
@@ -172,7 +182,8 @@
     "tags": [
       "script",
       "black-and-white"
-    ]
+    ],
+    "added": "2025-02-07"
   },
   {
     "name": "GPS Logger (color only)",
@@ -185,7 +196,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2025-06-01"
   },
   {
     "name": "GPS Viewer",
@@ -198,7 +210,8 @@
     "tags": [
       "script",
       "color"
-    ]
+    ],
+    "added": "2024-12-19"
   },
   {
     "name": "GPSQR",
@@ -219,7 +232,9 @@
       "ardupilot",
       "quad",
       "fixed-wing"
-    ]
+    ],
+    "added": "2026-08-01",
+    "updated": "2026-08-30"
   },
   {
     "name": "Recovery QR",
@@ -237,7 +252,8 @@
       "widget",
       "color",
       "gps"
-    ]
+    ],
+    "added": "2026-08-04"
   },
   {
     "name": "GPS Homer",
@@ -257,7 +273,8 @@
       "gps",
       "telemetry",
       "widget"
-    ]
+    ],
+    "added": "2026-11-05"
   },
   {
     "name": "Rotorflight LUA Scripts",
@@ -272,7 +289,8 @@
       "black-and-white",
       "heli",
       "rotorflight"
-    ]
+    ],
+    "added": "2026-08-02"
   },
   {
     "name": "Betaflight Setup",
@@ -288,7 +306,8 @@
       "color",
       "black-and-white",
       "quad"
-    ]
+    ],
+    "added": "2021-09-25"
   },
   {
     "name": "INAV Telemetry Flight Status",
@@ -306,7 +325,8 @@
       "black-and-white",
       "fixed-wing",
       "quad"
-    ]
+    ],
+    "added": "2021-10-01"
   },
   {
     "name": "FM2M ToolBox",
@@ -332,7 +352,8 @@
       "color",
       "black-and-white",
       "quad"
-    ]
+    ],
+    "added": "2025-01-27"
   },
   {
     "name": "FM2M Digital Clock",
@@ -346,7 +367,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2025-01-27"
   },
   {
     "name": "FM2M Widgets Pack",
@@ -359,7 +381,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2025-01-27"
   },
   {
     "name": "TBS Agent Lite",
@@ -372,7 +395,8 @@
       "script",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2021-11-02"
   },
   {
     "name": "Widget for Voltage and Current Telemetry (mahRe2)",
@@ -388,7 +412,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2022-12-26"
   },
   {
     "name": "Quad Telemetry Dashboard (BW only)",
@@ -400,7 +425,8 @@
       "script",
       "black-and-white",
       "quad"
-    ]
+    ],
+    "added": "2023-02-04"
   },
   {
     "name": "Stick Commands",
@@ -417,7 +443,8 @@
       "script",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2025-05-23"
   },
   {
     "name": "Show It All",
@@ -430,7 +457,8 @@
     "tags": [
       "script",
       "black-and-white"
-    ]
+    ],
+    "added": "2022-03-06"
   },
   {
     "name": "vu Fullscreen Image & Text Viewer Widget",
@@ -446,7 +474,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2022-04-03"
   },
   {
     "name": "EdgeTX Goodies",
@@ -464,7 +493,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2022-08-10"
   },
   {
     "name": "ImpExp",
@@ -478,7 +508,8 @@
       "tool",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2024-12-22"
   },
   {
     "name": "Switch2 Widget",
@@ -492,7 +523,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2022-11-30"
   },
   {
     "name": "Multi Protocol Module Tools",
@@ -510,7 +542,8 @@
       "script",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2021-09-25"
   },
   {
     "name": "Spektrum DSM Tools",
@@ -531,7 +564,8 @@
       "script",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2023-04-09"
   },
   {
     "name": "Log Viewer",
@@ -548,7 +582,8 @@
     "tags": [
       "tool",
       "color"
-    ]
+    ],
+    "added": "2022-10-02"
   },
   {
     "name": "Log Viewer (BW only)",
@@ -561,7 +596,8 @@
     "tags": [
       "tool",
       "black-and-white"
-    ]
+    ],
+    "added": "2024-10-14"
   },
   {
     "name": "LogViz",
@@ -576,7 +612,8 @@
       "tool",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2025-06-17"
   },
   {
     "name": "LogManager",
@@ -591,7 +628,8 @@
       "tool",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2025-06-02"
   },
   {
     "name": "FlyLog & TeleLog",
@@ -607,7 +645,8 @@
       "script",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2025-03-02"
   },
   {
     "name": "Field Notes",
@@ -618,7 +657,8 @@
     "tags": [
       "script",
       "black-and-white"
-    ]
+    ],
+    "added": "2025-08-28"
   },
   {
     "name": "EdgeTX Flight Log",
@@ -642,7 +682,8 @@
       "quad",
       "script",
       "ghost"
-    ]
+    ],
+    "added": "2026-08-04"
   },
   {
     "name": "RGB Throttle indicator",
@@ -655,7 +696,8 @@
     "tags": [
       "script",
       "color"
-    ]
+    ],
+    "added": "2026-02-03"
   },
   {
     "name": "TSwitch Widget",
@@ -669,7 +711,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2023-02-16"
   },
   {
     "name": "Lap Timer",
@@ -690,7 +733,8 @@
       "black-and-white",
       "quad",
       "fixed-wing"
-    ]
+    ],
+    "added": "2024-01-08"
   },
   {
     "name": "F3A Caller",
@@ -705,7 +749,8 @@
       "script",
       "color",
       "fixed-wing"
-    ]
+    ],
+    "added": "2024-05-12"
   },
   {
     "name": "TaraniTunes",
@@ -722,7 +767,8 @@
       "widget",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2024-05-12"
   },
   {
     "name": "Battery Percentage and mAh Used",
@@ -736,7 +782,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2024-06-06"
   },
   {
     "name": "TxBatTele",
@@ -749,7 +796,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2024-06-24"
   },
   {
     "name": "SwitchOverview",
@@ -762,7 +810,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2024-10-03"
   },
   {
     "name": "Multiswitch Widget",
@@ -780,7 +829,8 @@
       "widget",
       "color",
       "crawler"
-    ]
+    ],
+    "added": "2025-05-16"
   },
   {
     "name": "Hardware Extension Widget",
@@ -795,7 +845,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2025-05-16"
   },
   {
     "name": "Virtual Controls Widget",
@@ -810,7 +861,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2025-05-16"
   },
   {
     "name": "EdgeTX BT AT Terminal",
@@ -827,7 +879,8 @@
       "tool",
       "bluetooth",
       "telemetry"
-    ]
+    ],
+    "added": "2026-08-04"
   },
   {
     "name": "Battery and Connection Bars Widgets",
@@ -840,7 +893,8 @@
     "tags": [
       "widget",
       "color"
-    ]
+    ],
+    "added": "2025-08-10"
   },
   {
     "name": "Tetris",
@@ -854,7 +908,8 @@
     "tags": [
       "game",
       "color"
-    ]
+    ],
+    "added": "2022-09-29"
   },
   {
     "name": "X-TRIS (Tetris for the X-Lite)",
@@ -865,7 +920,8 @@
     "tags": [
       "game",
       "black-and-white"
-    ]
+    ],
+    "added": "2022-12-16"
   },
   {
     "name": "Lua FPV Simulator",
@@ -881,7 +937,8 @@
       "game",
       "black-and-white",
       "quad"
-    ]
+    ],
+    "added": "2022-09-29"
   },
   {
     "name": "GaLuaxian",
@@ -897,7 +954,8 @@
       "game",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2022-12-22"
   },
   {
     "name": "StickTime FPV Simulator",
@@ -916,7 +974,8 @@
       "game",
       "quad",
       "simulator"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "VB Telemetry",
@@ -933,7 +992,8 @@
       "black-and-white",
       "expresslrs",
       "gps"
-    ]
+    ],
+    "added": "2026-03-18"
   },
   {
     "name": "RCIC (RC Info Center)",
@@ -950,7 +1010,8 @@
       "script",
       "color",
       "gps"
-    ]
+    ],
+    "added": "2026-03-23"
   },
   {
     "name": "AG Dashboard",
@@ -967,7 +1028,8 @@
       "color",
       "fixed-wing",
       "heli"
-    ]
+    ],
+    "added": "2026-08-01"
   },
   {
     "name": "Lipo Nanny",
@@ -984,7 +1046,9 @@
       "widget",
       "color",
       "battery"
-    ]
+    ],
+    "added": "2026-08-02",
+    "updated": "2026-11-05"
   },
   {
     "name": "ELRS Link Sentinel",
@@ -1002,7 +1066,9 @@
       "script",
       "color",
       "black-and-white"
-    ]
+    ],
+    "added": "2026-08-02",
+    "updated": "2026-11-05"
   },
   {
     "name": "CKD PANEL",
@@ -1013,7 +1079,8 @@
     "tags": [
       "color",
       "widget"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "AeroGrid",
@@ -1032,7 +1099,8 @@
       "quad",
       "telemetry",
       "widget"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "FK LED - RGB Configurator",
@@ -1045,7 +1113,8 @@
     "tags": [
       "script",
       "color"
-    ]
+    ],
+    "added": "2026-08-07"
   },
   {
     "name": "RGB Toolbox",
@@ -1059,7 +1128,8 @@
       "color",
       "tool",
       "rgb"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "ELRS BLE joystick",
@@ -1075,7 +1145,8 @@
       "color",
       "expresslrs",
       "script"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "elrs-signalview",
@@ -1092,7 +1163,8 @@
       "expresslrs",
       "telemetry",
       "widget"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "Whoopsie Daisy Telemetry Dashboard",
@@ -1109,7 +1181,8 @@
       "quad",
       "telemetry",
       "widget"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "Flight Wingman",
@@ -1132,7 +1205,8 @@
       "model finder",
       "telemetry",
       "widget"
-    ]
+    ],
+    "added": "2026-11-05"
   },
   {
     "name": "EdgeTX Switcher",
@@ -1150,7 +1224,8 @@
       "telemetry",
       "tool",
       "widget"
-    ]
+    ],
+    "added": "2026-12-10"
   },
   {
     "name": "Glass",
@@ -1174,7 +1249,8 @@
       "script",
       "telemetry",
       "widget"
-    ]
+    ],
+    "added": "2026-12-10"
   },
   {
     "name": "AttIndV2",
@@ -1194,7 +1270,8 @@
       "gyro",
       "telemetry",
       "widget"
-    ]
+    ],
+    "added": "2026-12-10"
   },
   {
     "name": "Miratz LR",
@@ -1218,7 +1295,8 @@
       "quad",
       "telemetry",
       "widget"
-    ]
+    ],
+    "added": "2026-12-10"
   },
   {
     "name": "ELRS Finder (CrashOverr)",
@@ -1242,7 +1320,8 @@
       "model finder",
       "telemetry",
       "tool"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "Field Notes (CrashOverr)",
@@ -1260,7 +1339,8 @@
       "color",
       "logging",
       "tool"
-    ]
+    ],
+    "added": "2026-11-02"
   },
   {
     "name": "PropRush",
@@ -1277,6 +1357,7 @@
       "game",
       "quad",
       "simulator"
-    ]
+    ],
+    "added": "2026-12-10"
   }
 ]
